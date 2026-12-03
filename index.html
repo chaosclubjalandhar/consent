@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D1015">
+<meta name="robots" content="noindex">
+<meta name="description" content="Chaos Club karting, Jalandhar: player consent form. Fill it in before you go on track.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Player consent · Chaos Club karting</title>
+<link rel="icon" type="image/png" href="assets/cc-emblem.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/BarlowCondensed-700.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/track.jpg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-in">
+    <img class="emblem" src="assets/cc-emblem.png" alt="" width="62" height="113">
+    <img class="word" src="assets/cc-word.png" alt="The Chaos Club" width="260" height="61">
+    <div class="hero-meta"><span>Karting, Jalandhar</span><span aria-hidden="true">&middot;</span><span>about 3 minutes</span></div>
+    <h1>Player <span>consent</span></h1>
+    <p class="lead">Fill this in on your phone before you go on track, then show the green screen to the marshal. A parent or guardian fills it in for anyone under 18.</p>
+  </div>
+  <div class="cheq-band" aria-hidden="true"></div>
+</header>
+
+<main id="formView">
+  <form id="consent" novalidate>
+    <div class="summary" id="summary" tabindex="-1" role="alert" hidden>
+      <h2 id="summaryTitle">Check these before you finish</h2>
+      <ul id="summaryList"></ul>
+    </div>
+
+    <div class="trap" aria-hidden="true">
+      <label for="hp_x7">Leave this empty</label>
+      <input id="hp_x7" name="hp_x7" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="send-error" id="noKey" role="alert" hidden>
+      <h2>Scan the code at the desk</h2>
+      <p>This form only works from the QR code on the desk at Chaos Club. Ask at the desk if you cannot scan it.</p>
+    </div>
+
+    <fieldset id="p1">
+      <legend><span class="num">1</span>Your details</legend>
+      <div class="field" data-field="name"><label for="name">Player's full name <span class="req">*</span></label>
+        <input id="name" type="text" autocomplete="name" maxlength="60"><p class="err" hidden></p></div>
+      <div class="row2">
+        <div class="field" data-field="age"><label for="age">Player's age <span class="req">*</span></label>
+          <input id="age" type="number" inputmode="numeric" min="3" max="99"><p class="err" hidden></p></div>
+        <div class="field" data-field="phone"><label for="phone">Phone <span class="req">*</span></label>
+          <input id="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="98765 43210"><p class="err" hidden></p></div>
+      </div>
+      <div class="row2">
+        <div class="field" data-field="ecName"><label for="ecName">Emergency contact name <span class="req">*</span></label>
+          <input id="ecName" type="text" maxlength="60"><p class="err" hidden></p></div>
+        <div class="field" data-field="ecPhone"><label for="ecPhone">Emergency contact phone <span class="req">*</span></label>
+          <input id="ecPhone" type="tel" maxlength="20" placeholder="98765 43210"><p class="err" hidden></p></div>
+      </div>
+    </fieldset>
+
+    <fieldset id="p2">
+      <legend><span class="num">2</span>The risks</legend>
+      <p class="copy">Karting is a motor sport. I understand that, even when everyone follows the rules:</p>
+      <ul class="copy-list">
+        <li>karts can collide with each other, the tyre walls or the barriers;</li>
+        <li>a kart can spin, stop suddenly or bump me from behind;</li>
+        <li>I can be hurt: bruises, burns from hot engine parts, sprains, broken bones or worse;</li>
+        <li>my clothes and belongings can be damaged or lost.</li>
+      </ul>
+      <p class="copy">I have been shown how to drive the kart, use the brake and pedal, and read the marshal's flags. I take part of my own free will.</p>
+      <div class="field" data-field="risks"><label class="tick"><input id="risks" type="checkbox"><span>I understand and accept these risks.</span></label><p class="err" hidden></p></div>
+    </fieldset>
+
+    <fieldset id="p3">
+      <legend><span class="num">3</span>Health</legend>
+      <p class="note">Tick every line that is true. If you cannot tick all four, speak to the desk before you drive.</p>
+      <div class="field choices" data-field="health">
+        <label class="tick"><input type="checkbox" name="health"><span>I am fit and well enough to drive a kart today.</span></label>
+        <label class="tick"><input type="checkbox" name="health"><span>I have no heart condition, epilepsy, recent surgery, back or neck injury that makes karting unsafe for me.</span></label>
+        <label class="tick"><input type="checkbox" name="health"><span>I am not pregnant.</span></label>
+        <label class="tick"><input type="checkbox" name="health"><span>I have not had alcohol or drugs today, and I am not taking medicine that makes me drowsy.</span></label>
+        <p class="err" hidden></p>
+      </div>
+      <div class="field"><label for="notes">Anything the staff should know (allergies, conditions, medicines)</label>
+        <textarea id="notes" maxlength="400"></textarea></div>
+    </fieldset>
+
+    <fieldset id="p4">
+      <legend><span class="num">4</span>Track rules</legend>
+      <p class="copy">I will:</p>
+      <ol class="copy-list">
+        <li>wear the helmet the club gives me, strapped, for the whole session;</li>
+        <li>wear closed shoes, and tie back long hair; no scarves, dupattas, loose jackets or hanging jewellery;</li>
+        <li>keep my hands, feet and clothes inside the kart and away from the engine and chain;</li>
+        <li>obey the marshals and their flags at once: yellow means slow down and no overtaking, red means stop safely where you are, chequered means the session is over;</li>
+        <li>never bump, block or push another kart on purpose;</li>
+        <li>stay seated with my helmet on if my kart stops, raise one hand, and wait for a marshal;</li>
+        <li>drive straight to the paddock after the chequered flag;</li>
+        <li>only drive or ride in a kart I am old and tall enough for (below).</li>
+      </ol>
+      <table class="limits">
+        <caption>Who can drive which kart</caption>
+        <thead><tr><th scope="col">Kart</th><th scope="col">Age</th><th scope="col">Height</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adult kart</th><td data-limit="adult-age">14 years or older</td><td data-limit="adult-height">150 cm or taller</td></tr>
+          <tr><th scope="row">Kids kart</th><td data-limit="kid-age">8 to 13 years</td><td data-limit="kid-height">110 to 150 cm</td></tr>
+          <tr><th scope="row">Double kart, passenger</th><td data-limit="pass-age">5 years or older</td><td data-limit="pass-height">110 cm or taller</td></tr>
+          <tr><th scope="row">Double kart, driver</th><td>18 years or older</td><td>150 cm or taller</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The marshals may stop or remove any driver who breaks these rules. There is no refund for a session ended for breaking a rule.</p>
+      <div class="field" data-field="rules"><label class="tick"><input id="rules" type="checkbox"><span>I will follow these rules.</span></label><p class="err" hidden></p></div>
+    </fieldset>
+
+    <fieldset id="p5">
+      <legend><span class="num">5</span>Responsibility</legend>
+      <ul class="copy-list">
+        <li>I take part at my own risk. I will not hold the club or its staff responsible for injury, loss or damage caused by the normal risks of karting in part 2.</li>
+        <li>This does not cover harm caused by the club's own negligence, or anything the law does not allow the club to exclude.</li>
+        <li>I will pay for damage to karts, equipment or the track that I cause on purpose or by breaking the rules in part 4.</li>
+        <li>If I am hurt, I agree that staff may give first aid and call a doctor or ambulance. The cost of hospital treatment is mine.</li>
+        <li>The club is not responsible for phones, wallets or other belongings left in the paddock or carried on track.</li>
+      </ul>
+      <div class="field" data-field="resp"><label class="tick"><input id="resp" type="checkbox"><span>I agree.</span></label><p class="err" hidden></p></div>
+    </fieldset>
+
+    <fieldset id="p6">
+      <legend><span class="num">6</span>Name, lap times, photos</legend>
+      <ul class="copy-list">
+        <li><strong>Screens at the track.</strong> The name you choose below shows on the TV screens with your kart number and lap times, during and after your session.</li>
+        <li><strong>Results QR code.</strong> After the session the results screen shows a QR code. Scanning it opens a web page with the whole session's results: every driver's name and times. The results travel inside the link itself; the web page does not store them. Anyone you share the link with can see them, and the club cannot take back a link once shared.</li>
+        <li><strong>Lap times.</strong> Session results (names, karts, times) stay on the club's timing computer for <span data-limit="results">12 months</span>, then are deleted.</li>
+        <li><strong>This form.</strong> Your answers and signature are kept privately by the club for 3 years (for players under 18, until 3 years after they turn 18), then deleted. Your phone and emergency contact are used only to reach you or your family about your visit or an emergency.</li>
+        <li><strong>Cameras.</strong> The venue has security cameras for safety.</li>
+      </ul>
+      <p class="note">To see or delete your information sooner, ask at the desk or write to <a href="mailto:chaosclubjalandhar@gmail.com">chaosclubjalandhar@gmail.com</a>.</p>
+      <fieldset class="field choices" data-field="display">
+        <legend class="q">On the screens and results, show <span class="req">*</span></legend>
+        <label class="tick"><input type="radio" name="display" value="name"><span>My name</span></label>
+        <label class="tick"><input type="radio" name="display" value="nickname"><span>A nickname</span></label>
+        <p class="err" hidden></p>
+      </fieldset>
+      <div class="field" data-field="nick" id="nickWrap" hidden><label for="nick">Nickname <span class="req">*</span></label>
+        <input id="nick" type="text" maxlength="24"><p class="err" hidden></p></div>
+      <fieldset class="field choices" data-field="photos">
+        <legend class="q">Photos and videos on the club's social media <span class="req">*</span></legend>
+        <label class="tick"><input type="radio" name="photos" value="yes"><span>Yes, the club may post photos and videos of me.</span></label>
+        <label class="tick"><input type="radio" name="photos" value="no"><span>No photos or videos of me on social media.</span></label>
+        <p class="err" hidden></p>
+      </fieldset>
+    </fieldset>
+
+    <fieldset id="p7">
+      <legend><span class="num">7</span>Signature</legend>
+      <div class="field" data-field="confirm"><label class="tick"><input id="confirm" type="checkbox"><span>I have read this form, I understand it, and the information I gave is true.</span></label><p class="err" hidden></p></div>
+      <div class="field" data-field="sig">
+        <span class="q" id="sigLabel">Sign with your finger <span class="req">*</span></span>
+        <div class="sig"><canvas id="sigPad" role="img" aria-labelledby="sigLabel"></canvas><span class="hint">Sign above this line</span></div>
+        <div class="sig-bar"><span class="note" id="sigState">Not signed yet</span><button type="button" class="btn btn-quiet" data-clear="sigPad">Clear</button></div>
+        <p class="err" hidden></p>
+      </div>
+      <fieldset class="field choices" data-field="under18">
+        <legend class="q">Is the player under 18? <span class="req">*</span></legend>
+        <label class="tick"><input type="radio" name="under18" value="yes"><span>Yes</span></label>
+        <label class="tick"><input type="radio" name="under18" value="no"><span>No</span></label>
+        <p class="err" hidden></p>
+      </fieldset>
+    </fieldset>
+
+    <fieldset id="p8" hidden>
+      <legend><span class="num">8</span>Parent or guardian</legend>
+      <p class="copy">A parent or legal guardian fills in this part. By signing, the parent or guardian agrees to everything in this form on the child's behalf, confirms the child is fit to drive, and makes the name and photo choices for the child.</p>
+      <div class="field" data-field="gName"><label for="gName">Parent or guardian's full name <span class="req">*</span></label>
+        <input id="gName" type="text" maxlength="60"><p class="err" hidden></p></div>
+      <div class="row2">
+        <div class="field" data-field="gRel"><label for="gRel">Relationship to the player <span class="req">*</span></label>
+          <input id="gRel" type="text" maxlength="30" placeholder="Mother, father, guardian"><p class="err" hidden></p></div>
+        <div class="field" data-field="gPhone"><label for="gPhone">Parent or guardian's phone <span class="req">*</span></label>
+          <input id="gPhone" type="tel" maxlength="20" placeholder="98765 43210"><p class="err" hidden></p></div>
+      </div>
+      <div class="field" data-field="gAgree"><label class="tick"><input id="gAgree" type="checkbox"><span>I am the player's parent or legal guardian and I agree on their behalf.</span></label><p class="err" hidden></p></div>
+      <div class="field" data-field="gSig">
+        <span class="q" id="gSigLabel">Parent or guardian signs here <span class="req">*</span></span>
+        <div class="sig"><canvas id="gSigPad" role="img" aria-labelledby="gSigLabel"></canvas><span class="hint">Sign above this line</span></div>
+        <div class="sig-bar"><span class="note" id="gSigState">Not signed yet</span><button type="button" class="btn btn-quiet" data-clear="gSigPad">Clear</button></div>
+        <p class="err" hidden></p>
+      </div>
+    </fieldset>
+
+    <div class="send-error" id="sendError" role="alert" hidden>
+      <h2>Not sent yet</h2>
+      <p id="sendErrorText">Check your internet and press the button again. If it still fails, ask at the desk.</p>
+    </div>
+    <button class="btn btn-go" type="submit" id="submitBtn">Sign and finish</button>
+    <p class="foot">Chaos Club karting, Jalandhar &middot; <a href="mailto:chaosclubjalandhar@gmail.com">chaosclubjalandhar@gmail.com</a></p>
+  </form>
+</main>
+
+<section class="done" id="doneView" hidden aria-live="polite">
+  <div class="done-card">
+    <div class="cheq-band" aria-hidden="true"></div>
+    <div class="done-in">
+      <p class="done-day" id="doneDay"></p>
+      <h2 id="doneTitle" tabindex="-1">Consent done</h2>
+      <p class="show">Show this screen to the marshal.</p>
+      <div class="done-name" id="doneName"></div>
+      <dl class="done-grid">
+        <dt>Signed</dt><dd><span id="doneTime"></span> <span class="ago" id="doneAgo"></span></dd>
+        <dt>Shows as</dt><dd id="doneShow"></dd>
+        <dt>Guardian</dt><dd id="doneGuardian"></dd>
+        <dt>Reference</dt><dd class="ref" id="doneRef"></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="done-actions">
+    <button class="btn btn-go" type="button" id="nextBtn">Next player in my group</button>
+    <p class="note">Keeps the emergency contact and parent details; the next player signs for themselves.</p>
+  </div>
+</section>
+
+</body>
+</html>
